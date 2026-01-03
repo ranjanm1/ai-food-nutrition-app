@@ -1,0 +1,15 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Azure Functions
+local.settings.json
+
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+
+# Logs
+*.log

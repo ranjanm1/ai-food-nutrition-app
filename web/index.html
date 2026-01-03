@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Food Nutrition</title>
+</head>
+<body>
+  <h1>Food Photo Analysis</h1>
+
+  <input type="file" id="photo" accept="image/*" />
+  <button onclick="upload()">Analyse Food</button>
+
+  <div id="result"></div>
+
+  <script>
+  async function upload() {
+    try {
+      const fileInput = document.getElementById("photo");
+      if (!fileInput.files.length) {
+        alert("Select an image");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("image", fileInput.files[0]);
+
+      const response = await fetch("http://localhost:7071/api/analyse", {
+        method: "POST",
+        body: formData
+      });
+
+      if (!response.ok) {
+        throw new Error("Request failed: " + response.status);
+      }
+
+      // 👇 IMPORTANT CHANGE
+      const html = await response.text();
+
+      document.getElementById("result").innerHTML = html;
+
+    } catch (err) {
+      console.error(err);
+      document.getElementById("result").innerText =
+        "Error: " + err.message;
+    }
+  }
+</script>
+</body>
+</html>
